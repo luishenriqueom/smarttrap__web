@@ -320,6 +320,7 @@ export default function DatasetPage() {
           initialDeviceId={deviceId}
           initialFrom={from}
           initialTo={to}
+          initialMarked={marked}
           onClose={() => setExportOpen(false)}
         />
       ) : null}
@@ -541,17 +542,20 @@ function ExportDialog({
   initialDeviceId,
   initialFrom,
   initialTo,
+  initialMarked,
   onClose,
 }: {
   devices: Device[]
   initialDeviceId: string
   initialFrom: string
   initialTo: string
+  initialMarked: "" | "yes" | "no"
   onClose: () => void
 }) {
   const [deviceId, setDeviceId] = useState(initialDeviceId)
   const [from, setFrom] = useState(initialFrom)
   const [to, setTo] = useState(initialTo)
+  const [marked, setMarked] = useState<"" | "yes" | "no">(initialMarked)
   const [pending, setPending] = useState(false)
 
   return (
@@ -559,7 +563,7 @@ function ExportDialog({
       <div className="w-full max-w-md rounded-xl bg-card p-4" onClick={(event) => event.stopPropagation()}>
         <h2 className="text-lg font-semibold">Exportar Dataset</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          O zip traz só as fotos válidas do período. Imagens excluídas ficam de fora. O nome usa o código da armadilha e a data, e o manifest.csv traz rótulo, resolução e qualidade JPEG.
+          O zip traz só as fotos válidas do período e do filtro de marcações. Imagens excluídas ficam de fora. O nome usa o código da armadilha e a data, e o manifest.csv traz rótulo, resolução e qualidade JPEG.
         </p>
         <form
           className="mt-4 space-y-4"
@@ -579,6 +583,7 @@ function ExportDialog({
                 device_id: deviceId || undefined,
                 from: new Date(from).toISOString(),
                 to: new Date(`${to}T23:59:59`).toISOString(),
+                marked: marked === "" ? undefined : marked === "yes",
               },
               `dataset_${from}_${to}.zip`,
             )
@@ -622,6 +627,23 @@ function ExportDialog({
               <Label htmlFor="export-to">Até</Label>
               <Input id="export-to" type="date" value={to} required onChange={(event) => setTo(event.target.value)} />
             </div>
+          </div>
+          <div className="space-y-2">
+            <Label>Marcações</Label>
+            <Select
+              items={{ all: "Todas", yes: "Com marcação", no: "Sem marcação" }}
+              value={marked || "all"}
+              onValueChange={(value) => setMarked(!value || value === "all" ? "" : value === "no" ? "no" : "yes")}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Todas" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todas</SelectItem>
+                <SelectItem value="yes">Com marcação</SelectItem>
+                <SelectItem value="no">Sem marcação</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
           <div className="flex gap-2">
             <Button type="submit" disabled={pending}>

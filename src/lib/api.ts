@@ -78,7 +78,10 @@ async function request<T>(path: string, init: RequestInit = {}, auth = true): Pr
   return data as T
 }
 
-export async function downloadDataset(params: { device_id?: string; from: string; to: string }, filename: string) {
+export async function downloadDataset(
+  params: { device_id?: string; from: string; to: string; marked?: boolean },
+  filename: string,
+) {
   const headers = new Headers()
   const token = getToken()
   if (token) headers.set("Authorization", `Bearer ${token}`)
