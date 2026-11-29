@@ -16,12 +16,14 @@ export function CalibrationCard({ device, canWrite }: { device: Device; canWrite
   })
   const current = status.data
   const active = current != null && current.phase !== "idle"
+  const [watching, setWatching] = useState(false)
+  const showLive = current?.phase === "live" || (current?.phase === "review" && watching)
   const [src, setSrc] = useState<string | null>(null)
   const srcRef = useRef<string | null>(null)
 
   useEffect(() => {
     if (!current) return
-    const kind = current.phase === "review" && current.has_preview ? "preview" : current.has_frame ? "frame" : null
+    const kind = current.phase === "review" && current.has_preview && !watching ? "preview" : current.has_frame ? "frame" : null
     let ignore = false
     if (!kind) {
       queueMicrotask(() => {
@@ -53,7 +55,7 @@ export function CalibrationCard({ device, canWrite }: { device: Device; canWrite
     return () => {
       ignore = true
     }
-  }, [current, device.id])
+  }, [current, device.id, watching])
 
   useEffect(() => {
     return () => {
@@ -98,7 +100,7 @@ export function CalibrationCard({ device, canWrite }: { device: Device; canWrite
             Pedido armado. Reinicie a placa em modo coleta. O Wi-Fi fica ligado o tempo da calibração, então alimente pelo pino de 5 V.
           </p>
         ) : null}
-        {current?.phase === "live" ? <p className="text-sm">Ajuste o cartão pela imagem. Quando estiver reto, teste o enquadramento.</p> : null}
+        {showLive ? <p className="text-sm">Ajuste o cartão pela imagem. Quando estiver reto, teste o enquadramento.</p> : null}
         {current?.phase === "still" ? <p className="text-sm">A placa está tirando a foto de 1600×1200.</p> : null}
         {current?.phase === "review" && current.found ? (
           <p className="text-sm">
@@ -117,8 +119,20 @@ export function CalibrationCard({ device, canWrite }: { device: Device; canWrite
               </Button>
             ) : null}
             {current?.phase === "live" || current?.phase === "review" ? (
-              <Button size="sm" disabled={pending} onClick={() => still.mutate()}>
+              <Button
+                size="sm"
+                disabled={pending}
+                onClick={() => {
+                  setWatching(false)
+                  still.mutate()
+                }}
+              >
                 Testar enquadramento
+              </Button>
+            ) : null}
+            {current?.phase === "review" ? (
+              <Button size="sm" variant="outline" disabled={pending} onClick={() => setWatching((value) => !value)}>
+                {watching ? "Ver o teste" : "Voltar ao vídeo"}
               </Button>
             ) : null}
             {current?.phase === "review" && current.found ? (
