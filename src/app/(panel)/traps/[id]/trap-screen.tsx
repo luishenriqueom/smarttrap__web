@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import { useState } from "react"
 import { CaptureDialog, DiscardDialog } from "@/components/capture-dialog"
+import { CalibrationCard } from "./calibration-card"
 import { LocationMap } from "@/components/location-map"
 import { MarkedPhoto } from "@/components/marked-photo"
 import { MetricChart } from "@/components/metric-chart"
@@ -141,6 +142,8 @@ export default function TrapDetailPage() {
           ) : null}
         </CardContent>
       </Card>
+
+      <CalibrationCard device={current} canWrite={Boolean(user && !user.is_demo)} />
 
       <Card>
         <CardHeader>

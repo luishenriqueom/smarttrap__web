@@ -52,8 +52,28 @@ export type Device = {
   last_clock_at: string | null
   last_clock_received_at: string | null
   clock_sync_requested: boolean
+  calibration_requested: boolean
+  calibration_phase: "idle" | "armed" | "live" | "still" | "review" | "approved" | "cancel"
+  grid_origin_x: number | null
+  grid_origin_y: number | null
+  grid_pitch: number | null
+  grid_overlap: number | null
   operating_mode: "collect" | "infer"
   reported_mode: "collect" | "infer" | null
+}
+
+export type CalibrationStatus = {
+  phase: Device["calibration_phase"]
+  requested: boolean
+  found: boolean | null
+  message: string | null
+  origin_x: number | null
+  origin_y: number | null
+  pitch: number | null
+  overlap: number | null
+  frame_at: string | null
+  has_frame: boolean
+  has_preview: boolean
 }
 
 export type Capture = {

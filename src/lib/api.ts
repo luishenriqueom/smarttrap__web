@@ -1,4 +1,4 @@
-import type { Annotation, Capture, Device, FirmwareRelease, Metric, Page, SeriesPoint, Species, TokenResponse, TrainedModel, User } from "@/lib/types"
+import type { Annotation, CalibrationStatus, Capture, Device, FirmwareRelease, Metric, Page, SeriesPoint, Species, TokenResponse, TrainedModel, User } from "@/lib/types"
 
 const CONFIGURED_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"
 
@@ -164,6 +164,15 @@ export async function subscribeCaptures(onCapture: (capture: Capture) => void, s
   }
 }
 
+export async function fetchCalibrationImage(id: string, kind: "frame" | "preview") {
+  const response = await fetch(`${apiUrl()}/api/v1/devices/${id}/calibration/${kind}`, {
+    headers: { Authorization: `Bearer ${getToken() ?? ""}` },
+    cache: "no-store",
+  })
+  if (!response.ok) throw new ApiError(response.status, "Não foi possível abrir a imagem da calibração")
+  return URL.createObjectURL(await response.blob())
+}
+
 export async function fetchCaptureBlob(id: string) {
   const response = await fetch(`${apiUrl()}/api/v1/captures/${id}/image`, {
     headers: { Authorization: `Bearer ${getToken() ?? ""}` },
@@ -184,6 +193,11 @@ export const api = {
   updateDevice: (id: string, body: { name?: string; location?: string | null; latitude?: number | null; longitude?: number | null; owner_id?: string; frame_size?: string; jpeg_quality?: number; sleep_seconds?: number; night_start_minute?: number; night_end_minute?: number; night_pause?: boolean; model_id?: string | null; operating_mode?: string }) =>
     request<Device>(`/api/v1/devices/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
   requestClockSync: (id: string) => request<Device>(`/api/v1/devices/${id}/clock-sync`, { method: "POST" }),
+  calibration: (id: string) => request<CalibrationStatus>(`/api/v1/devices/${id}/calibration`),
+  requestCalibration: (id: string) => request<Device>(`/api/v1/devices/${id}/calibration`, { method: "POST" }),
+  requestCalibrationStill: (id: string) => request<CalibrationStatus>(`/api/v1/devices/${id}/calibration/still`, { method: "POST" }),
+  approveCalibration: (id: string) => request<Device>(`/api/v1/devices/${id}/calibration/approve`, { method: "POST" }),
+  cancelCalibration: (id: string) => request<Device>(`/api/v1/devices/${id}/calibration/cancel`, { method: "POST" }),
   captures: (params: { device_id?: string; from?: string; to?: string; limit?: number; offset?: number; marked?: boolean }) =>
     request<Page<Capture>>(withQuery("/api/v1/captures", params)),
   updateCapture: (id: string, body: { manual_count?: number | null; label?: string; notes?: string | null }) =>
