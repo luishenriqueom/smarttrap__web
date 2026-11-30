@@ -71,6 +71,7 @@ export type CalibrationStatus = {
   origin_y: number | null
   pitch: number | null
   overlap: number | null
+  squares: number | null
   frame_at: string | null
   has_frame: boolean
   has_preview: boolean

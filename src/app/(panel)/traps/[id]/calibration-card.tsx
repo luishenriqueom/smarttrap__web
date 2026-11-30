@@ -104,7 +104,7 @@ export function CalibrationCard({ device, canWrite }: { device: Device; canWrite
         {current?.phase === "still" ? <p className="text-sm">A placa está tirando a foto de 1600×1200.</p> : null}
         {current?.phase === "review" && current.found ? (
           <p className="text-sm">
-            Ponto zero em {current.origin_x}, {current.origin_y}. Os recortes têm {current.pitch} px, com {current.overlap} px de sobra.
+            {current.squares} quadrados da armadilha. Ponto zero em {current.origin_x}, {current.origin_y}. Passo {current.pitch} px, com {current.overlap} px de sobra.
           </p>
         ) : null}
         {current?.phase === "review" && current.found === false ? <p className="text-sm">{current.message}</p> : null}
