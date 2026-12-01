@@ -30,6 +30,7 @@ export type TrapDraft = {
   night_end_minute: number
   night_pause: boolean
   operating_mode: string
+  image_link: string
   model_id: string | null
 }
 
@@ -77,6 +78,7 @@ export function TrapForm({
   const [nightEnd, setNightEnd] = useState(formatClockMinute(initial?.night_end_minute ?? 6 * 60 + 30))
   const [nightPause, setNightPause] = useState(initial?.night_pause ?? true)
   const [operatingMode, setOperatingMode] = useState(initial?.operating_mode ?? "collect")
+  const [imageLink, setImageLink] = useState(initial?.image_link ?? "wifi")
   const [modelId, setModelId] = useState(initial?.model_id ?? "")
   const models = useQuery({ queryKey: ["models"], queryFn: () => api.models(), enabled: Boolean(initial) })
   const readyModels = (models.data ?? [])
@@ -131,6 +133,7 @@ export function TrapForm({
           night_end_minute: nightEndMinute,
           night_pause: nightPause,
           operating_mode: operatingMode,
+          image_link: imageLink,
           model_id: modelId || null,
           ...(superadmin && ownerId ? { owner_id: ownerId } : {}),
         })
@@ -148,6 +151,7 @@ export function TrapForm({
         night_end_minute: nightEndMinute,
         night_pause: nightPause,
         operating_mode: operatingMode,
+        image_link: imageLink,
         ...(superadmin && ownerId ? { owner_id: ownerId } : {}),
       })
     },
@@ -309,6 +313,25 @@ export function TrapForm({
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">A armadilha só envia a imagem. Em classificar, a plataforma aplica o modelo desta armadilha assim que a foto chega.</p>
+          </div>
+          <div className="space-y-2">
+            <Label>Envio da foto</Label>
+            <Select
+              items={{ wifi: "Wi-Fi", lora: "LoRa" }}
+              value={imageLink}
+              onValueChange={(value) => value && setImageLink(value)}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="wifi">Wi-Fi</SelectItem>
+                <SelectItem value="lora">LoRa</SelectItem>
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">
+              Wi-Fi envia a foto como hoje. LoRa manda a foto em pedaços para a Heltec, que publica na plataforma. Vale no ciclo em que a armadilha ler esta configuração. No LoRa, uma foto acima de 48 KB é refeita em QVGA.
+            </p>
           </div>
           {initial ? (
             <div className="space-y-2">

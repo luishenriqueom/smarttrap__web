@@ -43,6 +43,12 @@ export function modeStatus(desired: string, _reported: string | null) {
   return modeLabel(desired)
 }
 
+export function imageLinkLabel(link: string | null) {
+  if (link === "lora") return "LoRa"
+  if (link === "wifi") return "Wi-Fi"
+  return "—"
+}
+
 export function formatClockSkew(clock: string | null, received: string | null) {
   if (!received) return "Ainda sem informe"
   if (!clock) return "Não acertado"

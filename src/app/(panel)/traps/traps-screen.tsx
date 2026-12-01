@@ -13,7 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { api } from "@/lib/api"
 import { useAuth } from "@/lib/auth"
 import { frameSizeLabel } from "@/lib/framesize"
-import { formatClockSkew, modeStatus, timeAgo } from "@/lib/format"
+import { formatClockSkew, imageLinkLabel, modeStatus, timeAgo } from "@/lib/format"
 import { TrapForm } from "./trap-form"
 
 export default function TrapsPage() {
@@ -114,6 +114,7 @@ function TrapsScreen() {
                   <TableHead>JPEG</TableHead>
                   <TableHead>Sono</TableHead>
                   <TableHead>Modo</TableHead>
+                  <TableHead>Envio</TableHead>
                   <TableHead>Firmware</TableHead>
                   <TableHead>Relógio</TableHead>
                   {user?.role === "superadmin" ? <TableHead>Dono</TableHead> : null}
@@ -131,6 +132,7 @@ function TrapsScreen() {
                     <TableCell>{device.jpeg_quality}</TableCell>
                     <TableCell>{Math.round(device.sleep_seconds / 60)} min</TableCell>
                     <TableCell>{modeStatus(device.operating_mode, device.reported_mode)}</TableCell>
+                    <TableCell>{imageLinkLabel(device.image_link)}</TableCell>
                     <TableCell>{device.reported_firmware ?? "—"}</TableCell>
                     <TableCell>{formatClockSkew(device.last_clock_at, device.last_clock_received_at)}</TableCell>
                     {user?.role === "superadmin" ? <TableCell>{device.owner_name}</TableCell> : null}
