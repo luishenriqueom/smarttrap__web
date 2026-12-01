@@ -164,8 +164,8 @@ export async function subscribeCaptures(onCapture: (capture: Capture) => void, s
   }
 }
 
-export async function fetchCalibrationImage(id: string, kind: "frame" | "preview") {
-  const response = await fetch(`${apiUrl()}/api/v1/devices/${id}/calibration/${kind}`, {
+export async function fetchCalibrationImage(id: string, kind: "frame" | "preview", version = 0) {
+  const response = await fetch(`${apiUrl()}/api/v1/devices/${id}/calibration/${kind}?v=${version}`, {
     headers: { Authorization: `Bearer ${getToken() ?? ""}` },
     cache: "no-store",
   })
@@ -196,6 +196,7 @@ export const api = {
   calibration: (id: string) => request<CalibrationStatus>(`/api/v1/devices/${id}/calibration`),
   requestCalibration: (id: string) => request<Device>(`/api/v1/devices/${id}/calibration`, { method: "POST" }),
   requestCalibrationStill: (id: string) => request<CalibrationStatus>(`/api/v1/devices/${id}/calibration/still`, { method: "POST" }),
+  importCalibration: (id: string, body: FormData) => request<CalibrationStatus>(`/api/v1/devices/${id}/calibration/import`, { method: "POST", body }),
   approveCalibration: (id: string) => request<Device>(`/api/v1/devices/${id}/calibration/approve`, { method: "POST" }),
   cancelCalibration: (id: string) => request<Device>(`/api/v1/devices/${id}/calibration/cancel`, { method: "POST" }),
   captures: (params: { device_id?: string; from?: string; to?: string; limit?: number; offset?: number; marked?: boolean }) =>
