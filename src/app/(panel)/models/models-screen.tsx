@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ApiError, api } from "@/lib/api"
 import { useAuth } from "@/lib/auth"
@@ -142,14 +143,17 @@ export default function ModelsScreen() {
 
 function TrainDialog({ busy, onClose }: { busy: boolean; onClose: () => void }) {
   const queryClient = useQueryClient()
+  const [filterPeriod, setFilterPeriod] = useState(false)
   const [from, setFrom] = useState("")
   const [to, setTo] = useState("")
   const train = useMutation({
     mutationFn: () => {
-      if (from && to && to < from) throw new ApiError(422, "O fim do período é anterior ao início")
+      const start = filterPeriod ? from : ""
+      const end = filterPeriod ? to : ""
+      if (start && end && end < start) throw new ApiError(422, "O fim do período é anterior ao início")
       return api.trainModel({
-        images_from: from ? new Date(from).toISOString() : null,
-        images_to: to ? new Date(`${to}T23:59:59`).toISOString() : null,
+        images_from: start ? new Date(start).toISOString() : null,
+        images_to: end ? new Date(`${end}T23:59:59`).toISOString() : null,
       })
     },
     onSuccess: () => {
@@ -165,7 +169,7 @@ function TrainDialog({ busy, onClose }: { busy: boolean; onClose: () => void }) 
       <div className="w-full max-w-lg rounded-xl bg-card p-4" onClick={(event) => event.stopPropagation()}>
         <h2 className="text-lg font-semibold">Novo treinamento</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Escolha o período das imagens. Em branco, o treino usa todas as fotos marcadas.
+          O treino usa todas as fotos com marcação feita por usuários.
         </p>
         <form
           className="mt-4 space-y-4"
@@ -174,16 +178,25 @@ function TrainDialog({ busy, onClose }: { busy: boolean; onClose: () => void }) 
             train.mutate()
           }}
         >
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="train-from">De</Label>
-              <Input id="train-from" type="date" value={from} onChange={(event) => setFrom(event.target.value)} />
+          <div className="flex items-center justify-between gap-4">
+            <div className="space-y-1">
+              <Label htmlFor="train-filter">Filtrar por período</Label>
+              <p className="text-xs text-muted-foreground">Ligado, só entram as fotos marcadas nesse intervalo.</p>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="train-to">Até</Label>
-              <Input id="train-to" type="date" value={to} onChange={(event) => setTo(event.target.value)} />
-            </div>
+            <Switch id="train-filter" checked={filterPeriod} onCheckedChange={setFilterPeriod} />
           </div>
+          {filterPeriod ? (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="train-from">De</Label>
+                <Input id="train-from" type="date" value={from} onChange={(event) => setFrom(event.target.value)} />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="train-to">Até</Label>
+                <Input id="train-to" type="date" value={to} onChange={(event) => setTo(event.target.value)} />
+              </div>
+            </div>
+          ) : null}
           {busy ? <p className="text-sm">Já existe um treino em andamento.</p> : null}
           <div className="flex gap-2">
             <Button type="submit" disabled={busy || train.isPending}>
@@ -207,7 +220,7 @@ function modelStatus(status: string) {
 }
 
 function periodText(model: TrainedModel) {
-  if (!model.images_from && !model.images_to) return "Todas as imagens"
+  if (!model.images_from && !model.images_to) return "Todas as marcações"
   if (model.images_from && model.images_to) return `${formatDateTime(model.images_from)} – ${formatDateTime(model.images_to)}`
   if (model.images_from) return `A partir de ${formatDateTime(model.images_from)}`
   return `Até ${formatDateTime(model.images_to)}`
