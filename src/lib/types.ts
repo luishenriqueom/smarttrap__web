@@ -56,6 +56,7 @@ export type Device = {
   calibration_phase: "idle" | "armed" | "live" | "still" | "review" | "approved" | "cancel"
   operating_mode: "collect" | "infer"
   reported_mode: "collect" | "infer" | null
+  reported_firmware: number | null
 }
 
 export type CalibrationStatus = {

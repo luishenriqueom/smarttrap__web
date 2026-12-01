@@ -77,7 +77,7 @@ export default function TrapDetailPage() {
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             {current.code}
-            {current.location ? ` · ${current.location}` : ""} · {current.owner_name} · {modeStatus(current.operating_mode, current.reported_mode)} · Resolução {frameSizeLabel(current.frame_size)} · JPEG {current.jpeg_quality} · Sono {Math.round(current.sleep_seconds / 60)} min · Pausa {nightWindowLabel(current.night_start_minute, current.night_end_minute, current.night_pause)}
+            {current.location ? ` · ${current.location}` : ""} · {current.owner_name} · {modeStatus(current.operating_mode, current.reported_mode)} · Firmware {current.reported_firmware ?? "—"} · Resolução {frameSizeLabel(current.frame_size)} · JPEG {current.jpeg_quality} · Sono {Math.round(current.sleep_seconds / 60)} min · Pausa {nightWindowLabel(current.night_start_minute, current.night_end_minute, current.night_pause)}
           </p>
         </div>
         <Select

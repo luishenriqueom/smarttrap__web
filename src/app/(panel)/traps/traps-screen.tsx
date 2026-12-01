@@ -114,6 +114,7 @@ function TrapsScreen() {
                   <TableHead>JPEG</TableHead>
                   <TableHead>Sono</TableHead>
                   <TableHead>Modo</TableHead>
+                  <TableHead>Firmware</TableHead>
                   <TableHead>Relógio</TableHead>
                   {user?.role === "superadmin" ? <TableHead>Dono</TableHead> : null}
                   <TableHead>Estado</TableHead>
@@ -130,6 +131,7 @@ function TrapsScreen() {
                     <TableCell>{device.jpeg_quality}</TableCell>
                     <TableCell>{Math.round(device.sleep_seconds / 60)} min</TableCell>
                     <TableCell>{modeStatus(device.operating_mode, device.reported_mode)}</TableCell>
+                    <TableCell>{device.reported_firmware ?? "—"}</TableCell>
                     <TableCell>{formatClockSkew(device.last_clock_at, device.last_clock_received_at)}</TableCell>
                     {user?.role === "superadmin" ? <TableCell>{device.owner_name}</TableCell> : null}
                     <TableCell>
