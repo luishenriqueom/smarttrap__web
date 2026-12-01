@@ -16,7 +16,7 @@ const targets: { id: FirmwareTarget; title: string; hint: string }[] = [
   {
     id: "smarttrap",
     title: "Armadilha",
-    hint: "Binário do ESP32-CAM. Uma versão maior entra no próximo ciclo de Wi-Fi, ou no comando LoRa depois da inferência.",
+    hint: "Binário do ESP32-CAM. Uma versão maior entra no próximo ciclo de Wi-Fi.",
   },
   {
     id: "heltec",

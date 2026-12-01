@@ -107,7 +107,7 @@ export function CalibrationCard({ device, canWrite }: { device: Device; canWrite
       <CardContent className="space-y-3">
         {current?.phase === "armed" ? (
           <p className="text-sm">
-            Pedido armado. Reinicie a placa em modo coleta. O Wi-Fi fica ligado o tempo da calibração, então alimente pelo pino de 5 V.
+            Pedido armado. Reinicie a placa. O Wi-Fi fica ligado o tempo da calibração, então alimente pelo pino de 5 V.
           </p>
         ) : null}
         {showLive ? <p className="text-sm">Ajuste o cartão pela imagem. Quando estiver reto, teste o enquadramento.</p> : null}

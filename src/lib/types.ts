@@ -120,7 +120,7 @@ export type Annotation = {
   y: number
   width: number
   height: number
-  source: "human" | "device"
+  source: "human" | "device" | "platform"
   confidence: number | null
 }
 

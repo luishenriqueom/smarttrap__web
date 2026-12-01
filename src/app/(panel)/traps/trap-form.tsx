@@ -248,7 +248,7 @@ export function TrapForm({
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-xs text-muted-foreground">Na coleta, vale para a próxima foto. Na inferência, passa a valer no ciclo seguinte.</p>
+            <p className="text-xs text-muted-foreground">Vale para a foto deste ciclo, depois que a armadilha ler a configuração.</p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="trap-jpeg">Qualidade JPEG</Label>
@@ -294,9 +294,9 @@ export function TrapForm({
             <Input id="trap-night-end" type="time" value={nightEnd} onChange={(event) => setNightEnd(event.target.value)} required />
           </div>
           <div className="space-y-2">
-            <Label>Modo</Label>
+            <Label>Uso da foto</Label>
             <Select
-              items={{ collect: "Coleta", infer: "Inferência" }}
+              items={{ collect: "Só envia a foto", infer: "Classifica na plataforma" }}
               value={operatingMode}
               onValueChange={(value) => value && setOperatingMode(value)}
             >
@@ -304,11 +304,11 @@ export function TrapForm({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="collect">Coleta</SelectItem>
-                <SelectItem value="infer">Inferência</SelectItem>
+                <SelectItem value="collect">Só envia a foto</SelectItem>
+                <SelectItem value="infer">Classifica na plataforma</SelectItem>
               </SelectContent>
             </Select>
-            <p className="text-xs text-muted-foreground">Vale no próximo ciclo. A inferência só roda no firmware que contém o modelo.</p>
+            <p className="text-xs text-muted-foreground">A armadilha só envia a imagem. Em classificar, a plataforma aplica o modelo desta armadilha assim que a foto chega.</p>
           </div>
           {initial ? (
             <div className="space-y-2">

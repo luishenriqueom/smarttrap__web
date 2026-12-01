@@ -34,14 +34,13 @@ export function nightWindowLabel(start: number, end: number, enabled = true) {
 }
 
 export function modeLabel(mode: string | null) {
-  if (mode === "infer") return "Inferência"
-  if (mode === "collect") return "Coleta"
+  if (mode === "infer") return "Classifica na plataforma"
+  if (mode === "collect") return "Só envia a foto"
   return "—"
 }
 
-export function modeStatus(desired: string, reported: string | null) {
-  if (!reported || reported === desired) return modeLabel(desired)
-  return `${modeLabel(reported)} agora, ${modeLabel(desired).toLowerCase()} no próximo ciclo`
+export function modeStatus(desired: string, _reported: string | null) {
+  return modeLabel(desired)
 }
 
 export function formatClockSkew(clock: string | null, received: string | null) {
