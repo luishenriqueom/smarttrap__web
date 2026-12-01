@@ -82,6 +82,7 @@ export default function ModelsScreen() {
                   <TableHead>Estado</TableHead>
                   <TableHead>Período</TableHead>
                   <TableHead>Classes</TableHead>
+                  <TableHead>SHA-256</TableHead>
                   <TableHead>Erro</TableHead>
                   <TableHead />
                 </TableRow>
@@ -100,6 +101,7 @@ export default function ModelsScreen() {
                     </TableCell>
                     <TableCell>{periodText(model)}</TableCell>
                     <TableCell>{model.class_labels.join(", ") || "—"}</TableCell>
+                    <TableCell className="max-w-44 font-mono text-xs break-all">{model.sha256 || "—"}</TableCell>
                     <TableCell className="max-w-xs truncate" title={model.error ?? undefined}>
                       {model.error || "—"}
                     </TableCell>
